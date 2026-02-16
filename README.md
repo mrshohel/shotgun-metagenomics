@@ -1,80 +1,85 @@
 # shotgun-metagenomics
 Automated shotgun metagenomics pipeline for host read removal, taxonomic classification, abundance estimation, and interactive visualization using Bowtie2, Kraken2, Bracken, and Krona with statistical summary logging.
 
-This repository contains a fully automated bash pipeline for shotgun metagenomics analysis that performs:
 
-Host read removal using Bowtie2
+# 🧬 Shotgun Metagenomics Analysis Pipeline
 
-Taxonomic classification using Kraken2
+(Bowtie2 · Kraken2 · Bracken · Krona)
 
-Species-level abundance estimation using Bracken
+A reproducible, automated workflow for shotgun metagenomic sequencing analysis integrating host read removal, taxonomic classification, abundance estimation, and interactive visualization.
 
-Interactive visualization with Krona
+---
 
-Per-sample statistical summary logging
+## 📖 Overview
 
-🔬 Workflow Overview
+This pipeline processes paired-end shotgun metagenomic sequencing data using established bioinformatics tools. It performs host depletion, microbial taxonomic profiling, abundance correction, and visualization while generating per-sample statistical summaries.
 
-Step 1: Host Depletion
+The workflow is suitable for clinical, environmental, and microbiome-based metagenomics studies.
 
-Aligns paired-end reads against host genome using Bowtie2
+---
 
-Removes host-aligned reads
+## 🔬 Workflow
 
-Logs total reads and host alignment rate
+1. 🧹 **Host Read Removal**
 
-Step 2: Taxonomic Classification
+   * Bowtie2 alignment against host genome
+   * Removal of host-aligned reads
+   * Logging of total reads and alignment rate
 
-Classifies non-host reads using Kraken2
+2. 🧪 **Taxonomic Classification**
 
-Generates classification report and output
+   * Kraken2 classification using reference database
+   * Generation of classification report and output
+   * Logging of classified and unclassified reads
 
-Logs classified and unclassified read counts
+3. 📊 **Krona Visualization (Kraken2)**
 
-Step 3: Visualization (Kraken2)
+   * Interactive hierarchical taxonomy visualization
 
-Generates interactive Krona HTML report
+4. 🧮 **Abundance Estimation**
 
-Step 4: Abundance Estimation
+   * Bracken species-level abundance correction
 
-Runs Bracken for species-level abundance correction
+5. 🌐 **Krona Visualization (Bracken)**
 
-Step 5: Visualization (Bracken)
+   * Interactive abundance-based taxonomy visualization
 
-Generates Krona visualization based on Bracken output
+6. 📄 **Per-Sample Statistical Summary**
 
-📊 Outputs Generated Per Sample
+   * Total reads
+   * Host alignment rate
+   * Classified/unclassified read counts
+   * Output file tracking
 
-Host alignment log
+---
 
-Kraken2 report and classification output
+## ⚙️ Requirements
 
-Bracken abundance file
+* 🧬 Bowtie2
+* 🧪 Kraken2
+* 🧮 Bracken
+* 🌐 Krona Tools
+* 🐧 Linux/Unix environment
+* Reference databases (host genome index + Kraken2 database)
 
-Krona interactive HTML reports
+---
 
-Statistical summary file (*_summary.txt)
+## 📁 Input
 
-⚙️ Tools Used
+* Paired-end FASTQ files (`*_rmHost.1.fq.gz` and `*_rmHost.2.fq.gz`)
+* Host genome Bowtie2 index
+* Kraken2 reference database
 
-Bowtie2
+---
 
-Kraken2
+## 📊 Output (Per Sample)
 
-Bracken
+* 🧹 Host alignment log (`*_bowtie2.log`)
+* 🧪 Kraken2 report and classification output
+* 🧮 Bracken abundance file
+* 🌐 Krona HTML reports
+* 📄 Summary statistics file (`*_summary.txt`)
 
-Krona Tools
+All outputs are generated automatically within each sample directory.
 
-Bash scripting
-
-🚀 Features
-
-Multi-threaded processing
-
-Automatic sample detection
-
-Per-sample logging
-
-Statistical summary extraction
-
-Ready for large-scale metagenomics projects
+---
